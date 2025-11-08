@@ -1,4 +1,4 @@
-# Task 2 – Interactive Form
+# Interactive Form
 
 ## Overview
 This is a simple **Interactive Form** built using **HTML, CSS, and Vanilla JavaScript** as part of the Codveda Front-End Internship tasks.
