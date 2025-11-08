@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Interactive Form — Validation Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>Sign Up</h1>
+    <p class="lead">Create your account — real-time validation, a11y friendly.</p>
+
+    <form id="signupForm" novalidate aria-describedby="form-note">
+      <div id="form-note" class="sr-only">All fields required unless specified.</div>
+
+      <label for="name">Full Name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required
+             aria-describedby="nameHelp nameError" />
+      <div id="nameHelp" class="hint">Enter at least 3 characters.</div>
+      <div id="nameError" class="error" aria-live="polite"></div>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required
+             aria-describedby="emailHelp emailError" />
+      <div id="emailHelp" class="hint">Use a valid email like you@example.com</div>
+      <div id="emailError" class="error" aria-live="polite"></div>
+
+      <label for="phone">Phone (10 digits)</label>
+      <input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel"
+             aria-describedby="phoneHelp phoneError" required />
+      <div id="phoneHelp" class="hint">Numbers only. Example: 9876543210</div>
+      <div id="phoneError" class="error" aria-live="polite"></div>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required
+             aria-describedby="passwordHelp passwordError passwordStrengthText" />
+      <div id="passwordHelp" class="hint">Min 6 chars. Include letters & numbers for stronger password.</div>
+      <div id="passwordError" class="error" aria-live="polite"></div>
+
+      <div class="pw-strength">
+        <div id="passwordStrengthVisual" class="strength-bar" aria-hidden="true">
+          <div class="strength-level" id="strengthLevel"></div>
+        </div>
+        <div id="passwordStrengthText" class="strength-text" aria-live="polite">Strength: —</div>
+      </div>
+
+      <label for="confirmPassword">Confirm Password</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password"
+             aria-describedby="confirmHelp confirmError" required />
+      <div id="confirmHelp" class="hint">Re-enter password to confirm.</div>
+      <div id="confirmError" class="error" aria-live="polite"></div>
+
+      <button type="submit" id="submitBtn">Create Account</button>
+    </form>
+
+    <div id="successMessage" class="success" role="status" aria-live="polite" hidden>
+      <h2>✅ Success!</h2>
+      <p id="successText"></p>
+      <button id="addAnother">Add another</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
